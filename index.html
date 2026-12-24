@@ -140,6 +140,108 @@
       flex-wrap: wrap;
     }
 
+    .preview {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 0 20px 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .preview-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(190px, 320px);
+      align-items: center;
+      gap: clamp(24px, 5vw, 56px);
+      padding: clamp(24px, 5vw, 52px);
+      background: linear-gradient(145deg, #123b70, #0b2954 60%, #103d63);
+      border: 1px solid rgba(164, 220, 255, 0.26);
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    .preview-copy h2 {
+      line-height: 1.15;
+      font-size: clamp(26px, 4vw, 38px);
+      margin: 0 0 15px;
+    }
+
+    .preview-copy p {
+      color: #e0e9fa;
+      font-size: 17px;
+      line-height: 1.65;
+      margin: 0 0 20px;
+    }
+
+    .preview-copy .preview-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      color: #a4e7fc;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .preview-copy .preview-language-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e0e9fa;
+      margin-bottom: 8px;
+    }
+
+    .preview-languages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preview-languages button {
+      min-height: 44px;
+      padding: 7px 12px;
+      border: 1px solid #88b8df;
+      border-radius: 10px;
+      background: #102c55;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .preview-languages button[aria-pressed="true"] {
+      background: #d3ebff;
+      border-color: #d3ebff;
+      color: #0a1f44;
+      font-weight: 700;
+    }
+
+    .preview-languages button:focus-visible,
+    .preview-download:focus-visible,
+    .preview video:focus-visible {
+      outline: 3px solid #ffdc52;
+      outline-offset: 3px;
+    }
+
+    .preview-media { min-width: 0; }
+
+    .preview video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-width: 320px;
+      height: auto;
+      margin: 0 auto;
+      background: #07182f;
+      border: 1px solid rgba(164, 220, 255, 0.30);
+      border-radius: 15px;
+    }
+
+    .preview-download {
+      display: block;
+      color: #daedff;
+      text-align: center;
+      font-size: 14px;
+      margin-top: 12px;
+      text-underline-offset: 3px;
+    }
+
     .section {
       max-width: 950px;
       margin: 0 auto;
@@ -200,6 +302,14 @@
     }
 
     @media (max-width: 768px) {
+      .preview-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-media video {
+        max-width: min(320px, 100%);
+      }
+
       .hero h1 {
         font-size: 36px;
       }
@@ -222,6 +332,7 @@
 <body>
   <header>
     <nav>
+      <a href="#demo" data-i18n="nav_demo">Video</a>
       <a href="#features" data-i18n="nav_features">Funktionen</a>
       <a href="#security" data-i18n="nav_security">Sicherheit</a>
       <a href="privacy.html" data-i18n="nav_privacy">Datenschutz</a>
@@ -263,6 +374,34 @@
     <p class="small-note" data-i18n="hero_trial">
       Kostenlos testen – Upgrade jederzeit möglich.
     </p>
+  </section>
+
+  <section id="demo" class="preview" aria-labelledby="preview-title">
+    <div class="preview-panel">
+      <div class="preview-copy" id="preview-copy" lang="de">
+        <p class="preview-kicker" id="preview-kicker">30 Sekunden · ohne Ton</p>
+        <h2 id="preview-title">MyDocuBox 2.0 im Überblick</h2>
+        <p id="preview-description">Erlebe die neue Version anhand echter App-Bildschirme: Dokumente erfassen, per OCR suchen, mit Tags und Archiv organisieren und deine Daten selbst verwalten.</p>
+        <span class="preview-language-label" id="preview-language-label">Videosprache</span>
+        <div class="preview-languages" role="group" aria-labelledby="preview-language-label">
+          <button type="button" data-video-lang="de" lang="de" aria-pressed="true">Deutsch</button>
+          <button type="button" data-video-lang="en" lang="en" aria-pressed="false">English</button>
+          <button type="button" data-video-lang="tr" lang="tr" aria-pressed="false">Türkçe</button>
+        </div>
+      </div>
+      <div class="preview-media">
+        <video id="promo-video" controls playsinline preload="none" width="1080" height="1920"
+          aria-label="MyDocuBox 2.0 – deutsches Vorschauvideo" lang="de"
+          poster="videos/mydocubox-de.jpg" src="videos/mydocubox-de.mp4">
+        </video>
+        <a id="preview-download" class="preview-download" href="videos/mydocubox-de.mp4" lang="de">Video als MP4 öffnen</a>
+        <noscript>
+          <p>Videos: <a href="videos/mydocubox-de.mp4" lang="de">Deutsch</a> ·
+            <a href="videos/mydocubox-en.mp4" lang="en">English</a> ·
+            <a href="videos/mydocubox-tr.mp4" lang="tr">Türkçe</a></p>
+        </noscript>
+      </div>
+    </div>
   </section>
 
   <section id="features" class="section">
@@ -370,6 +509,7 @@
         og_title: "MyDocuBox – Dein Dokumenten Scanner und sicherer Dokumenten Tresor",
         og_description: "Scanne, speichere und organisiere deine Dokumente sicher und privat.",
 
+        nav_demo: "Video",
         nav_features: "Funktionen",
         nav_security: "Sicherheit",
         nav_support: "Support",
@@ -429,6 +569,7 @@
         og_title: "MyDocuBox – Your secure document scanner and private document vault",
         og_description: "Scan, store and organize your documents securely and privately.",
 
+        nav_demo: "Video",
         nav_features: "Features",
         nav_security: "Security",
         nav_support: "Support",
@@ -483,6 +624,69 @@
       }
     };
 
+    const videoTranslations = {
+      de: {
+        kicker: "30 Sekunden · ohne Ton",
+        title: "MyDocuBox 2.0 im Überblick",
+        description: "Erlebe die neue Version anhand echter App-Bildschirme: Dokumente erfassen, per OCR suchen, mit Tags und Archiv organisieren und deine Daten selbst verwalten.",
+        languageLabel: "Videosprache",
+        videoLabel: "MyDocuBox 2.0 – deutsches Vorschauvideo",
+        download: "Video als MP4 öffnen"
+      },
+      en: {
+        kicker: "30 seconds · no sound",
+        title: "MyDocuBox 2.0 at a glance",
+        description: "Explore the new version through real app screens: capture documents, search with OCR, organize using tags and archives, and stay in control of your data.",
+        languageLabel: "Video language",
+        videoLabel: "MyDocuBox 2.0 – English preview video",
+        download: "Open MP4 video"
+      },
+      tr: {
+        kicker: "30 saniye · sessiz",
+        title: "MyDocuBox 2.0'a kısa bir bakış",
+        description: "Yeni sürümü gerçek uygulama ekranlarıyla keşfet: belgelerini tara veya ekle, OCR ile ara, etiketlerle ve arşivle düzenle, verilerini kendin yönet.",
+        languageLabel: "Video dili",
+        videoLabel: "MyDocuBox 2.0 – Türkçe tanıtım videosu",
+        download: "Videoyu MP4 olarak aç"
+      }
+    };
+
+    function setVideoLang(lang, updateUrl = false) {
+      if (!Object.hasOwn(videoTranslations, lang)) return;
+      const t = videoTranslations[lang];
+      const video = document.getElementById("promo-video");
+      const source = `videos/mydocubox-${lang}.mp4`;
+      if (video.getAttribute("src") !== source) {
+        video.pause();
+        video.setAttribute("poster", `videos/mydocubox-${lang}.jpg`);
+        video.setAttribute("src", source);
+        video.load();
+      }
+      document.getElementById("preview-copy").lang = lang;
+      document.getElementById("preview-kicker").textContent = t.kicker;
+      document.getElementById("preview-title").textContent = t.title;
+      document.getElementById("preview-description").textContent = t.description;
+      document.getElementById("preview-language-label").textContent = t.languageLabel;
+      video.lang = lang;
+      video.setAttribute("aria-label", t.videoLabel);
+      const download = document.getElementById("preview-download");
+      download.href = source;
+      download.lang = lang;
+      download.textContent = t.download;
+      document.querySelectorAll("[data-video-lang]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.videoLang === lang));
+      });
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("video", lang);
+        history.replaceState(null, "", url);
+      }
+    }
+
+    document.querySelectorAll("[data-video-lang]").forEach(button => {
+      button.addEventListener("click", () => setVideoLang(button.dataset.videoLang, true));
+    });
+
     function applyLang(lang) {
       const t = translations[lang] || translations.de;
 
@@ -505,17 +709,25 @@
     }
 
     function setLang(lang) {
-      localStorage.setItem("mydocubox_lang", lang);
+      try { localStorage.setItem("mydocubox_lang", lang); } catch (_) { /* storage may be unavailable */ }
       applyLang(lang);
+      setVideoLang(lang, true);
     }
 
     const params = new URLSearchParams(window.location.search);
     const paramLang = params.get("lang");
-    const savedLang = localStorage.getItem("mydocubox_lang");
-    const browserLang = navigator.language && navigator.language.toLowerCase().startsWith("de") ? "de" : "en";
-    const initialLang = (paramLang === "de" || paramLang === "en") ? paramLang : (savedLang || browserLang);
+    let savedLang = null;
+    try { savedLang = localStorage.getItem("mydocubox_lang"); } catch (_) { /* storage may be unavailable */ }
+    const browserLocale = (navigator.language || "").toLowerCase();
+    const browserLang = browserLocale.startsWith("de") ? "de" : "en";
+    const isSiteLanguage = lang => lang === "de" || lang === "en";
+    const initialLang = isSiteLanguage(paramLang) ? paramLang : (isSiteLanguage(savedLang) ? savedLang : browserLang);
+    const paramVideo = params.get("video");
+    const initialVideo = Object.hasOwn(videoTranslations, paramVideo) ? paramVideo :
+      (isSiteLanguage(paramLang) ? paramLang : (browserLocale.startsWith("tr") ? "tr" : initialLang));
 
     applyLang(initialLang);
+    setVideoLang(initialVideo);
   </script>
 </body>
 </html>
