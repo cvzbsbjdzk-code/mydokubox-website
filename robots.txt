@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mydocubox.app/sitemap.xml

@@ -400,6 +400,13 @@
 
       document.documentElement.lang = lang;
       document.title = t.page_title;
+      // Landing pages now have real localized URLs; legal content remains German/English.
+      const homeHref = lang === "en" ? "en/" : "index.html";
+      ["nav_home", "nav_features", "nav_security"].forEach(key => {
+        const links = document.querySelectorAll(`a[data-i18n="${key}"]`);
+        const suffix = key === "nav_features" ? "#features" : key === "nav_security" ? "#security" : "";
+        links.forEach(link => link.setAttribute("href", homeHref + suffix));
+      });
 
       document.querySelector('meta[name="description"]').setAttribute("content", t.meta_description);
       document.querySelector('meta[property="og:title"]').setAttribute("content", t.og_title);
